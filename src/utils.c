@@ -472,7 +472,7 @@ void untangle_rect(Rectangle2D * const rect)
     if (rect->edge0.latitude > rect->edge1.latitude) {
         const Dimension tmp = rect->edge0.latitude;
         rect->edge0.latitude = rect->edge1.latitude;
-        rect->edge0.latitude = tmp;
+        rect->edge1.latitude = tmp;
     }
     if (rect->edge0.longitude > rect->edge1.longitude) {
         const Dimension tmp = rect->edge0.longitude;

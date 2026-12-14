@@ -43,6 +43,29 @@ Feature: Search API
               ]
       }
       """
+  Scenario: Reversed latitude bounds select the same rectangle
+    Given Pincaster is started
+    And Layer 'restaurants' is created
+    And Record 'center' is created in layer 'restaurants' with location '_loc=0,0' and properties 'name=Center'
+    When Client GET /api/1.0/search/restaurants/in_rect/1,-1,-1,1.json?properties=0
+    Then Pincaster returns:
+      """
+      {
+        "matches": [
+          {"distance": 0, "key": "center", "type": "point+hash", "latitude": 0, "longitude": 0}
+        ]
+      }
+      """
+  Scenario: An exact key excludes longer keys with the same prefix
+    Given Pincaster is started
+    And Layer 'restaurants' is created
+    And Record 'abcd' is created in layer 'restaurants' with location '_loc=1,2' and properties 'name=First'
+    And Record 'abcde' is created in layer 'restaurants' with location '_loc=2,3' and properties 'name=Second'
+    When Client GET /api/1.0/search/restaurants/keys/abcd.json?content=0
+    Then Pincaster returns:
+      """
+      {"keys": ["abcd"]}
+      """
   Scenario: keys
     Given Pincaster is started
     And Layer 'restaurants' is created
