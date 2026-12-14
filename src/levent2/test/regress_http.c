@@ -3582,9 +3582,12 @@ static void
 http_incomplete_writecb(struct bufferevent *bev, void *arg)
 {
 	if (arg != NULL) {
-		evutil_socket_t fd = *(evutil_socket_t *)arg;
-		/* terminate the write side to simulate EOF */
-		shutdown(fd, EVUTIL_SHUT_WR);
+#ifdef EVENT__HAVE_OPENSSL
+		if (*(int *)arg == HTTP_OPENSSL)
+			SSL_shutdown(bufferevent_openssl_get_ssl(bev));
+		else
+#endif
+			shutdown(bufferevent_getfd(bev), EVUTIL_SHUT_WR);
 	}
 	if (evbuffer_get_length(bufferevent_get_output(bev)) == 0) {
 		/* enable reading of the reply */
@@ -3615,7 +3618,7 @@ http_incomplete_test_(struct basic_test_data *data, int use_timeout, int ssl)
 	bev = create_bev(data->base, fd, ssl, 0);
 	bufferevent_setcb(bev,
 	    http_incomplete_readcb, http_incomplete_writecb,
-	    http_incomplete_errorcb, use_timeout ? NULL : &fd);
+	    http_incomplete_errorcb, use_timeout ? NULL : &ssl);
 
 	http_request =
 	    "GET /test HTTP/1.1\r\n"
