@@ -1,0 +1,8 @@
+Pincaster 0.8 (2026-12-14)
+==========================
+
+Exact key searches now find stored keys without a trailing wildcard.
+Rectangle searches return the same results when the latitude bounds are reversed.
+
+The shutdown endpoint now sends a response before the server exits.
+The bundled YAJL library includes security fixes and additional allocation checks.

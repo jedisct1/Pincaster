@@ -6,7 +6,7 @@ Pincaster is an in-memory, persistent data store for geographic data and key/dic
 * [Pincaster presentation](http://www.slideshare.net/jedisct1/an-introduction-to-pincaster-4626242)
 * [Pincaster git repository](http://github.com/jedisct1/Pincaster)
 * [Download snapshots tarballs](http://download.pureftpd.org/pincaster/snapshots/)
-* [Download releases tarballs](http://download.pureftpd.org/pincaster/releases/)
+* [Download release tarballs](https://github.com/jedisct1/Pincaster/releases/latest)
 
 
 Client libraries

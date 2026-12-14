@@ -1,5 +1,5 @@
 AC_PREREQ([2.71])
-AC_INIT([pincaster],[0.7],[bugs at pureftpd dot org])
+AC_INIT([pincaster],[0.8],[bugs at pureftpd dot org])
 AC_CONFIG_SRCDIR([src/app.c])
 AC_CONFIG_HEADERS([config.h])
 AC_CONFIG_MACRO_DIR([m4])
